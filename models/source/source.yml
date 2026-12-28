@@ -1,0 +1,32 @@
+# Versión dbt
+version: 2
+
+sources:
+  # variable para nombrar bbdd de snowflake
+  - name: raw-bi-car
+    database: DATABOOSTERS
+    schema: public
+    tables:
+      - name: CAR_SALES
+        description: "Tabla de datos de ventas desde la DB transaccional."
+        columns:
+          - name: DDATE 
+            description: 'Date the sale occurred.'
+          - name: SALESPERSON
+            description: 'Identifier or name of the salesperson responsible for the sale.'
+            tests:
+              - not_null
+          - name: CUSTOMERNAME
+            description: 'Name of the customer who purchased the vehicle.'
+          - name: CARMAKE 
+            description: 'Vehicle make brand.'
+          - name: CARMODEL 
+            description: 'Vehicle model name or designation.'
+          - name: CARYEAR
+            description: 'Model year of the vehicle.'
+          - name: SALEPRICE
+            description: 'Total sale price of the vehicle.'
+          - name: COMMISSIONRATE
+            description: 'Commission rate applied to calculate the earned commission.'
+          - name: COMMISSIONEARNED
+            description: 'Commission amount earned from the sale.'
