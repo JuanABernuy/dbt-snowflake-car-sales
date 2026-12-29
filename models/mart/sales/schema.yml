@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_carmake
+    description: "Dimensión de marcas de vehículos. Contiene una clave única para cada marca"
+    columns:
+      - name: ID_CARMAKE
+        description: "Clave subrogada única para cada marca de vehículo"
+        tests:
+          - unique
+          - not_null
+      - name: CARMAKE
+        description: "Nombre de la marca de vehículo"
+        tests:
+          - not_null
+
+  - name: dim_saleperson
+    description: "Dimensión de representantes de ventas. Contiene una clave única para cada representante"
+    columns:
+      - name: ID_SALESPERSON
+        description: "Clave subrogada única para cada representante de ventas"
+        tests:
+          - unique
+          - not_null
+      - name: SALESPERSON
+        description: "Nombre del representante de ventas"
+        tests:
+          - not_null
+
+  - name: fct_monthly_sales
+    description: "Tabla de hechos que consolida las ventas mensuales agregadas por vendedor y marca de vehículos"
+    columns:
+      - name: DDATE
+        description: "Mes de la venta (primer día del mes)"
+        tests:
+          - not_null
+      - name: ID_SALESPERSON
+        description: "Clave foránea a la dimensión de vendedores"
+        tests:
+          - not_null
+          - relationships: # Prueba de integridad referencial
+              arguments:
+                to: ref('dim_saleperson')
+                field: ID_SALESPERSON
+      - name: ID_CARMAKE
+        description: "Clave foránea a la dimensión de marcas de vehículos"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_carmake')
+                field: ID_CARMAKE
+      - name: TOTALSALE
+        description: "Monto total de la venta"
+        tests:
+          - not_null
+      - name: TOTALCOM
+        description: "Monto total de las comisiones"
+        tests:
+          - not_null
