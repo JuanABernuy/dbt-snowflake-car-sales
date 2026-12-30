@@ -2,7 +2,7 @@
 
 {{
     config(
-        taget_schema = 'snapshot',
+        target_schema = 'snapshot',
         unique_key = 'salesperson_id',
         strategy = 'timestamp',
         updated_at = 'last_updated_ts',
