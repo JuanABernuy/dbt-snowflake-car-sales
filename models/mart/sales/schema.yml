@@ -13,7 +13,10 @@ models:
         description: "Nombre de la marca de vehículo"
         tests:
           - not_null
-
+          - accepted_values:
+              values: ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'BMW', 'Mercedes-Benz', 'Audi', 'Volkswagen']
+              config: 
+                severity: warn
   - name: dim_saleperson
     description: "Dimensión de representantes de ventas. Contiene una clave única para cada representante"
     columns:
