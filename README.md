@@ -1,4 +1,4 @@
-# Practica-DBT
+# dbt-snowflake-car-sales
 
 Proyecto de práctica de un curso de dbt, usando **dbt + Snowflake** para modelar datos de ventas de coches.
 
