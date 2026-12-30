@@ -1,48 +1,130 @@
-# Versión dbt
 version: 2
 
 sources:
-  # variable para nombrar bbdd de snowflake
+  # Nombre lógico de la fuente en dbt (al llevar guiones, usa {{ source('raw-bi-car', 'NOMBRE_TABLA') }})
   - name: raw-bi-car
     database: DATABOOSTERS
     schema: public
     tables:
       - name: CAR_SALES
-        description: "Tabla de datos de ventas desde la DB transaccional."
+        description: "Tabla de datos de ventas desde la base de datos transaccional."
         columns:
-          - name: DDATE 
-            description: 'Date the sale occurred.'
+          - name: DDATE
+            description: "Fecha en la que ocurrió la venta."
           - name: SALESPERSON
-            description: 'Identifier or name of the salesperson responsible for the sale.'
+            description: "Identificador o nombre del vendedor responsable de la venta."
             tests:
               - not_null
           - name: CUSTOMERNAME
-            description: 'Name of the customer who purchased the vehicle.'
-          - name: CARMAKE 
-            description: 'Vehicle make brand.'
-          - name: CARMODEL 
-            description: 'Vehicle model name or designation.'
+            description: "Nombre del cliente que compró el vehículo."
+          - name: CARMAKE
+            description: "Marca del vehículo."
+          - name: CARMODEL
+            description: "Nombre o designación del modelo del vehículo."
           - name: CARYEAR
-            description: 'Model year of the vehicle.'
+            description: "Año del modelo del vehículo."
           - name: SALEPRICE
-            description: 'Total sale price of the vehicle.'
+            description: "Precio total de venta del vehículo."
           - name: COMMISSIONRATE
-            description: 'Commission rate applied to calculate the earned commission.'
+            description: "Tasa de comisión aplicada para calcular la comisión ganada."
           - name: COMMISSIONEARNED
-            description: 'Commission amount earned from the sale.'
-    
+            description: "Importe de la comisión obtenida por la venta."
+
       - name: SALESPERSON
-        description: "Tabla de vendedores"
+        description: "Tabla maestra de vendedores."
         columns:
           - name: SALESPERSON_ID
-            description: "ID de vendedor"
+            description: "ID único del vendedor."
+            tests:
+              - unique
+              - not_null
           - name: SALESPERSON_NAME
-            description: "Nombre del vendedor"
+            description: "Nombre completo del vendedor."
           - name: COMMISSION_RATE
-            description: "% Comisión del vendedor"
+            description: "Porcentaje de comisión asignado al vendedor."
           - name: STORE_ID
-            description: "ID de la tienda"
+            description: "ID de la tienda a la que pertenece."
           - name: STATUS
-            description: "Status del vendedor"
+            description: "Estado actual del vendedor (ej. activo, inactivo)."
           - name: LAST_UPDATED_TS
-            description: "Snapshot"
+            description: "Marca de tiempo de la última actualización (Snapshot)."
+
+      - name: MARKETING_PIVOTED_PERFORMANCE
+        description: "Tabla con métricas de rendimiento de marketing pivotadas por fecha de reporte. Cada registro vincula una campaña y un canal a una métrica específica."
+        columns:
+          - name: CAMPAIGN_ID
+            description: "Identificador de la campaña de marketing."
+          - name: REPORT_DATE
+            description: "Fecha de reporte de la métrica."
+          - name: CHANNEL_NAME
+            description: "Canal de marketing asociado a la métrica."
+          - name: METRIC_NAME
+            description: "Nombre de la métrica de rendimiento reportada."
+          - name: METRIC_VALUE
+            description: "Valor numérico de la métrica reportada."
+
+      - name: REGIONAL_SALES_APAC
+        description: "The table contains regional sales order data for APAC, including order timing, customers, products, quantities, pricing, and totals. Each record represents an individual order line with a destination country context and associated APAC import duty values."
+        columns:
+          - name: ORDER_ID
+            description: "Unique identifier for the order."
+          - name: ORDER_DATE
+            description: "Date the order was placed."
+          - name: CUSTOMER_ID
+            description: "Customer identifier."
+          - name: PRODUCT_ID
+            description: "Product identifier or stock keeping unit (SKU)."
+          - name: QUANTITY
+            description: "Number of units ordered."
+          - name: UNIT_PRICE
+            description: "Per-unit price of the product."
+          - name: TOTAL_AMOUNT
+            description: "Total monetary amount for the order line."
+          - name: COUNTRY_CODE_NA
+            description: "Country code associated with the order destination."
+          - name: IMPORT_DUTY_APAC
+            description: "Import duty rate applied for the Asia-Pacific region."
+
+      - name: REGIONAL_SALES_EU
+        description: "The table contains records of regional sales orders for the European market. Each row captures order-level and line-level product details for a specific customer, including quantities, pricing, total amounts, and applicable sales tax information by country."
+        columns: 
+          - name: ORDER_ID
+            description: "Unique identifier for the order."
+          - name: ORDER_DATE
+            description: "Date the order was placed."
+          - name: CUSTOMER_ID
+            description: "Customer identifier."
+          - name: PRODUCT_ID
+            description: "Product identifier or stock keeping unit (SKU)."
+          - name: QUANTITY
+            description: "Number of units ordered."
+          - name: UNIT_PRICE
+            description: "Per-unit price of the product."
+          - name: TOTAL_AMOUNT
+            description: "Total monetary amount for the order line."
+          - name: COUNTRY_CODE_NA
+            description: "Country code associated with the order destination."
+          - name: SALES_TAX_RATE_NA
+            description: "Sales tax rate applied, expressed as a decimal."
+      
+      - name: REGIONAL_SALES_NA
+        description: "The table contains regional sales order records for North America. Each record represents an order line at the product level, capturing ordering date, customer and product identifiers, quantities and pricing, the computed total amount, and applicable country and sales tax rate details for the NA scope."
+        columns: 
+          - name: ORDER_ID
+            description: "Unique identifier for the order."
+          - name: ORDER_DATE
+            description: "Date the order was placed."
+          - name: CUSTOMER_ID
+            description: "Customer identifier."
+          - name: PRODUCT_ID
+            description: "Product identifier or stock keeping unit (SKU)."
+          - name: QUANTITY
+            description: "Number of units ordered."
+          - name: UNIT_PRICE
+            description: "Per-unit price of the product."
+          - name: TOTAL_AMOUNT
+            description: "Total monetary amount for the order line."
+          - name: COUNTRY_CODE_NA
+            description: "Country code associated with the order destination."
+          - name: SALES_TAX_RATE_NA
+            description: "Sales tax rate applied, expressed as a decimal."
