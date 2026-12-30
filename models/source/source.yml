@@ -30,3 +30,19 @@ sources:
             description: 'Commission rate applied to calculate the earned commission.'
           - name: COMMISSIONEARNED
             description: 'Commission amount earned from the sale.'
+    
+      - name: SALESPERSON
+        description: "Tabla de vendedores"
+        columns:
+          - name: SALESPERSON_ID
+            description: "ID de vendedor"
+          - name: SALESPERSON_NAME
+            description: "Nombre del vendedor"
+          - name: COMMISSION_RATE
+            description: "% Comisión del vendedor"
+          - name: STORE_ID
+            description: "ID de la tienda"
+          - name: STATUS
+            description: "Status del vendedor"
+          - name: LAST_UPDATED_TS
+            description: "Snapshot"
